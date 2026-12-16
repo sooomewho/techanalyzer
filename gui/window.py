@@ -56,7 +56,7 @@ class MainWindow(QMainWindow):
         self.resize(1400, 860)
         self.setStyleSheet(STYLE)
 
-        self.worker = None      # поток загрузки и анализа
+        self.worker = None
 
         self.build_ui()
         self.statusBar().showMessage("Выберите пару и таймфрейм, затем нажмите «Анализировать»")
@@ -70,8 +70,8 @@ class MainWindow(QMainWindow):
         self.chart = ChartWidget()
         splitter.addWidget(self.chart)
         splitter.addWidget(self.build_right_panel())
-        splitter.setStretchFactor(0, 1)     # график растягивается
-        splitter.setStretchFactor(1, 0)     # правая панель - нет
+        splitter.setStretchFactor(0, 1) 
+        splitter.setStretchFactor(1, 0) 
         splitter.setSizes([1000, 380])
         main_layout.addWidget(splitter)
 
@@ -81,7 +81,7 @@ class MainWindow(QMainWindow):
         bar = QHBoxLayout()
 
         self.symbol_box = QComboBox()
-        self.symbol_box.setEditable(True)       # можно вписать свою пару
+        self.symbol_box.setEditable(True) 
         self.symbol_box.addItems(SYMBOLS)
 
         self.timeframe_box = QComboBox()
@@ -178,7 +178,7 @@ class MainWindow(QMainWindow):
         self.report_text.setReadOnly(True)
         self.report_text.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
         box_layout.addWidget(self.report_text)
-        layout.addWidget(box, 1)    # эта часть забирает всё свободное место
+        layout.addWidget(box, 1) 
 
         return panel
 
@@ -289,7 +289,6 @@ class MainWindow(QMainWindow):
             self.signals_table.setItem(row, 1, score_item)
             self.signals_table.setItem(row, 2, weight_item)
 
-    # ------------------------------------------------------------------
     def closeEvent(self, event):
         """При закрытии окна дожидаемся потока, чтобы программа не упала"""
         if self.worker is not None and self.worker.isRunning():
