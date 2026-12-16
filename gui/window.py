@@ -184,8 +184,7 @@ class MainWindow(QMainWindow):
 
     def start_analysis(self):
         if self.worker is not None and self.worker.isRunning():
-            return      # предыдущий анализ ещё идёт
-
+            return     
         symbol = self.symbol_box.currentText().strip().upper()
         timeframe = self.timeframe_box.currentText()
         exchange = self.exchange_box.currentText()
