@@ -35,8 +35,8 @@ class CandlestickItem(pg.GraphicsObject):
                 color = DOWN_COLOR
             painter.setPen(pg.mkPen(color))
             painter.setBrush(pg.mkBrush(color))
-            painter.drawLine(QPointF(index, low), QPointF(index, high))                # тень
-            painter.drawRect(QRectF(index - half_width, open_, half_width * 2, close - open_))  # тело
+            painter.drawLine(QPointF(index, low), QPointF(index, high))
+            painter.drawRect(QRectF(index - half_width, open_, half_width * 2, close - open_))
         painter.end()
 
     def dataBounds(self, axis, frac=1.0, orthoRange=None):
@@ -123,7 +123,7 @@ class ChartWidget(pg.GraphicsLayoutWidget):
         self.macd.vb.setAutoVisible(y=True)
         self.macd.enableAutoRange(axis="y")
 
-    # ------------------------------------------------------------------
+
     def show_result(self, ind, recommendation):
         """Рисует графики по таблице ind"""
         for plot in self.plots:
@@ -141,7 +141,6 @@ class ChartWidget(pg.GraphicsLayoutWidget):
         left = max(0, count - VISIBLE_BARS)
         self.price.setXRange(left, count + 8, padding=0)
 
-    # ------------------------------------------------------------------
     def line(self, plot, x, values, color, name=None, width=1.5, style=None):
         """Добавляет линию на график. Пустые значения (NaN) пропускаются"""
         pen = pg.mkPen(color, width=width, style=style or Qt.PenStyle.SolidLine)
